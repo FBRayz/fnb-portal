@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>F&B Service Operational Portal | Rayz UMM Hotel Malang</title>
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="modules/food-tag/css/tag-layout.css">
+  <link rel="stylesheet" href="modules/food-tag/css/tag-themes.css">
+  <link rel="stylesheet" href="modules/checklist-jobdesc/css/checklist.css">
+</head>
+<body>
+  <header class="portal-header no-print">
+    <div class="portal-brand-wrap">
+      <img src="assets/images/logo-rayz.jpg" alt="Rayz UMM" class="portal-logo">
+      <div class="portal-brand">
+        <h1>F&amp;B Service Operational Portal</h1>
+        <div class="portal-subtitle">Rayz UMM Hotel Malang</div>
+      </div>
+    </div>
+    <nav class="portal-nav">
+      <button type="button" class="nav-tab active" data-section="food-tag-section" onclick="switchTab(this)">🏷 Food Tag Generator</button>
+      <button type="button" class="nav-tab" data-section="checklist-section" onclick="switchTab(this)">☑ Checklist Jobdesc &amp; Shift</button>
+    </nav>
+  </header>
+
+  <!-- MODUL 1: FOOD TAG GENERATOR -->
+  <section id="food-tag-section" class="module-section">
+    <div class="controls-wrapper no-print">
+      <div class="control-group" id="design-selector">
+        <label>Desain:</label>
+        <div class="btn-group">
+          <button type="button" class="btn-opt active" data-theme="legacy" onclick="selectTheme(this)">1. Legacy</button>
+          <button type="button" class="btn-opt" data-theme="banquet" onclick="selectTheme(this)">2. Banquet</button>
+          <button type="button" class="btn-opt" data-theme="sky" onclick="selectTheme(this)">3. Sky</button>
+          <button type="button" class="btn-opt" data-theme="sunshine" onclick="selectTheme(this)">4. Sunshine</button>
+        </div>
+      </div>
+
+      <div class="control-group" id="size-selector">
+        <label>Ukuran:</label>
+        <div class="btn-group">
+          <button type="button" class="btn-opt active" data-size="8.9x5.9" onclick="selectSize(this)">8,9 × 5,9 cm (A4 Landscape)</button>
+          <button type="button" class="btn-opt" data-size="8.4x5.5" onclick="selectSize(this)">8,4 × 5,5 cm (Banquet A4)</button>
+          <button type="button" class="btn-opt" data-size="18.5x13.8" onclick="selectSize(this)">18,5 × 13,8 cm (A5 Portrait - 1 Biji)</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Halaman:</label>
+        <div class="btn-group">
+          <button type="button" onclick="addOnePage()">+1</button>
+          <button type="button" class="btn-danger" onclick="clearAllTags()">Kosongkan</button>
+          <button type="button" class="btn-primary" onclick="printTags()">🖨 Print / Simpan PDF</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="print-guide-box no-print">
+      <strong>Panduan Cetak / Simpan PDF:</strong>
+      <ul>
+        <li>Untuk ukuran <strong>18,5 × 13,8 cm</strong>, otomatis disetel ke kertas <strong>A5 Portrait (1 kartu per halaman)</strong>.</li>
+        <li>Untuk ukuran lainnya, otomatis disetel ke kertas <strong>A4 Landscape (6 kartu per halaman)</strong>.</li>
+      </ul>
+    </div>
+
+    <div id="pages-container" class="pages-container"></div>
+  </section>
+
+  <!-- MODUL 2: CHECKLIST JOBDESC & SHIFT -->
+  <section id="checklist-section" class="module-section" style="display:none;">
+    <div class="checklist-toolbar no-print">
+      <div class="outlet-tabs">
+        <button type="button" class="outlet-btn active" data-outlet="sky" onclick="switchOutlet(this)">Sky Roof Top</button>
+        <button type="button" class="outlet-btn" data-outlet="legacy" onclick="switchOutlet(this)">The Legacy Coffee Shop</button>
+        <button type="button" class="outlet-btn" data-outlet="sunshine" onclick="switchOutlet(this)">Sunshine</button>
+        <button type="button" class="outlet-btn" data-outlet="banquet" onclick="switchOutlet(this)">Banquet</button>
+      </div>
+
+      <div class="progress-wrapper">
+        <div class="progress-text">
+          <span>Completion Progress</span>
+          <strong id="progress-counter">0 / 0 Done (0%)</strong>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill" style="width:0%;"></div>
+        </div>
+      </div>
+
+      <div class="checklist-actions">
+        <button type="button" class="btn-reset" onclick="resetToDefaultDone()">↺ Reset ke Default (Done Semua)</button>
+        <button type="button" class="btn-print" onclick="printChecklist()">🖨 Cetak / Simpan PDF (Landscape)</button>
+      </div>
+    </div>
+
+    <div id="checklist-sheet-container" class="checklist-sheet"></div>
+  </section>
+
+  <script src="assets/js/router.js"></script>
+  <script src="modules/food-tag/js/tag-generator.js"></script>
+  <script src="modules/food-tag/js/print-handler.js"></script>
+  <script src="modules/checklist-jobdesc/js/checklist-logic.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initFoodTagGenerator('assets/images/');
+      initChecklist('assets/images/logo-rayz.jpg');
+    });
+  </script>
+</body>
+</html>
