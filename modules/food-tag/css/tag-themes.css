@@ -1,0 +1,135 @@
+.theme-standard-top {
+  padding: 8px 12px 14px 12px;
+  justify-content: space-between;
+}
+
+.theme-standard-top .top-logo-wrap {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  height: 36%;
+}
+
+.theme-standard-top .top-logo-wrap img {
+  max-height: 100%;
+  max-width: 45%;
+  object-fit: contain;
+}
+
+.theme-standard-top .center-text-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+}
+
+.bottom-bar-legacy {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  width: 82%;
+}
+.bottom-bar-legacy .line-top {
+  height: 6px;
+  background: #111827;
+  width: 96%;
+  
+}
+.bottom-bar-legacy .line-main {
+  height: 8px;
+  background: #78551a;
+  width: 100%;
+}
+
+.bottom-bar-banquet {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  width: 78%;
+  height: 8px;
+  background: #b58917;
+}
+
+.bottom-bar-sky {
+  position: absolute;
+  bottom: 8px; /* Atur jarak dari sisi paling bawah kartu di sini */
+  left: 0;
+  width: 100%;
+}
+.bottom-bar-sky .line-gold {
+  height: 8px;
+  background: #b58917;
+  width: 88%;
+}
+.bottom-bar-sky .line-black {
+  height: 8px;
+  background: #000000;
+  width: 100%;
+}
+
+.theme-sunshine {
+  padding: 0;
+  justify-content: space-between;
+}
+
+.theme-sunshine .sunshine-top {
+  height: 24%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 6px 12px 2px 12px;
+  background: #ffffff;
+}
+
+.theme-sunshine .sunshine-top img {
+  max-height: 92%;
+  max-width: 45%;
+  object-fit: contain;
+}
+
+.theme-sunshine .sunshine-band {
+  height: 52%;
+  width: 100%;
+  background-color: #0d3b26;
+  background-image: url("../../../assets/images/bg-sunshine.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.theme-sunshine .sunshine-band .tag-input-area {
+  color: #ffffff;
+}
+
+.theme-sunshine .sunshine-band .tag-input-area:empty::before {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.theme-sunshine .sunshine-bottom {
+  height: 24%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 2px 12px 6px 12px;
+  background: #ffffff;
+}
+
+.theme-sunshine .sunshine-bottom img {
+  max-height: 85%;
+  max-width: 42%;
+  object-fit: contain;
+}
+
+.size-18_5x13_8 .bottom-bar-legacy { bottom: 18px; }
+.size-18_5x13_8 .bottom-bar-legacy .line-top { height: 4px; }
+.size-18_5x13_8 .bottom-bar-legacy .line-main { height: 16px; }
+.size-18_5x13_8 .bottom-bar-banquet { bottom: 18px; height: 16px; }
+.size-18_5x13_8 .bottom-bar-sky .line-gold { height: 16px; }
+.size-18_5x13_8 .bottom-bar-sky .line-black { height: 8px; }
