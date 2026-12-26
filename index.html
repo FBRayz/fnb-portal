@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="modules/food-tag/css/tag-layout.css">
   <link rel="stylesheet" href="modules/food-tag/css/tag-themes.css">
   <link rel="stylesheet" href="modules/checklist-jobdesc/css/checklist.css">
+  <link rel="stylesheet" href="modules/beo-manager/css/beo.css">
 </head>
 <body>
   <header class="portal-header no-print">
@@ -20,6 +21,7 @@
     </div>
     <nav class="portal-nav">
       <button type="button" class="nav-tab active" data-section="food-tag-section" onclick="switchTab(this)">🏷 Food Tag Generator</button>
+      <button type="button" class="nav-tab" data-section="beo-section" onclick="switchTab(this)">📋 Upload &amp; Database BEO</button>
       <button type="button" class="nav-tab" data-section="checklist-section" onclick="switchTab(this)">☑ Checklist Jobdesc &amp; Shift</button>
     </nav>
   </header>
@@ -52,6 +54,33 @@
           <button type="button" onclick="addOnePage()">+1</button>
           <button type="button" class="btn-danger" onclick="clearAllTags()">Kosongkan</button>
           <button type="button" class="btn-primary" onclick="printTags()">🖨 Print / Simpan PDF</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Event Menu:</label>
+        <div class="btn-group" style="align-items:center;">
+          <select id="event-preset-select" class="event-select" onchange="applySelectedEvent()">
+            <option value="">-- Pilih Event Menu --</option>
+          </select>
+          <button type="button" onclick="loadSelectedEventToEditor()">✎ Edit</button>
+          <button type="button" onclick="toggleEventManager()">+ Tambah / Kelola Event</button>
+          <button type="button" class="btn-danger" onclick="deleteSelectedEvent()">Hapus</button>
+          <span id="event-status-msg" class="event-status-msg"></span>
+        </div>
+      </div>
+
+      <div id="event-manager-panel" class="event-manager-panel">
+        <div class="event-manager-grid">
+          <label for="event-name-input">Nama Event (contoh: Dinner Event 27 Des - Hall A)</label>
+          <input type="text" id="event-name-input" placeholder="Ketik nama event...">
+          <label for="event-menu-input">Daftar Menu (1 baris = 1 menu)</label>
+          <textarea id="event-menu-input" placeholder="Nasi Putih&#10;Ayam Bakar Taliwang&#10;Beef Black Pepper&#10;Capcay Seafood"></textarea>
+          <div class="event-manager-hint">Bisa langsung copy-paste dari WhatsApp atau BEO (tanda strip "-" atau nomor di awal baris otomatis dibersihkan). Data disimpan di browser ini.</div>
+          <div class="btn-group">
+            <button type="button" class="btn-primary" onclick="saveEventPreset()">💾 Simpan &amp; Isi Otomatis</button>
+            <button type="button" onclick="toggleEventManager()">Tutup</button>
+          </div>
         </div>
       </div>
     </div>
@@ -88,7 +117,7 @@
       </div>
 
       <div class="checklist-actions">
-        <button type="button" class="btn-reset" onclick="resetToDefaultDone()">↺ Reset ke Default (Done Semua)</button>
+        <button type="button" class="btn-reset" onclick="resetToDefaultDone()">↺ Kosongkan Centang (Manual)</button>
         <button type="button" class="btn-print" onclick="printChecklist()">🖨 Cetak / Simpan PDF (Landscape)</button>
       </div>
     </div>
@@ -96,14 +125,131 @@
     <div id="checklist-sheet-container" class="checklist-sheet"></div>
   </section>
 
+  <!-- MODUL 3: UPLOAD & DATABASE BEO -->
+  <section id="beo-section" class="module-section no-print" style="display:none;">
+    <div class="beo-wrapper">
+      <div class="beo-card">
+        <div class="beo-card-header">
+          <h2>📋 Upload &amp; Input BEO (PDF / Foto Screenshot)</h2>
+          <div class="beo-btn-row" style="margin-top:0;">
+            <button type="button" class="beo-btn beo-btn-sm" onclick="handleExportBEOBackup()">⬇ Export Backup JSON</button>
+            <label class="beo-btn beo-btn-sm" style="cursor:pointer;">
+              ⬆ Import JSON
+              <input type="file" accept=".json" style="display:none;" onchange="handleImportBEOBackup(this)">
+            </label>
+          </div>
+        </div>
+
+        <div class="beo-note-banner">
+          <strong>Info Penyimpanan:</strong> File PDF/foto asli beserta seluruh detail BEO disimpan langsung di database browser perangkat ini (<strong>IndexedDB</strong>) sehingga tetap aman meskipun di-refresh dan bisa langsung dikirim ke <strong>Food Tag Generator</strong>. Data tidak otomatis tersinkron ke HP/PC lain (gunakan tombol <em>Export/Import JSON</em> untuk pindah perangkat).
+        </div>
+
+        <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px 14px;margin-bottom:14px;">
+          <div style="font-size:0.84rem;font-weight:700;color:#0f172a;margin-bottom:6px;">🤖 Pengaturan AI Pembaca BEO (Opsional — disimpan lokal di browser ini saja)</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <input type="password" id="beo-ai-key-input" placeholder="Tempel Gemini API Key di sini (jangan di-hardcode di GitHub)" style="flex:1;min-width:220px;padding:7px 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:0.84rem;">
+            <button type="button" class="beo-btn beo-btn-dark beo-btn-sm" onclick="saveGeminiKey()">Simpan Key</button>
+            <button type="button" class="beo-btn beo-btn-sm" onclick="clearGeminiKey()">Hapus Key</button>
+          </div>
+          <div id="beo-ai-key-status" style="font-size:0.78rem;margin-top:6px;color:#64748b;">Belum ada API Key — memakai pembaca lokal (PDF.js / OCR).</div>
+        </div>
+
+        <div id="beo-dropzone" class="beo-dropzone">
+          <input type="file" id="beo-file-input" accept="application/pdf,image/*">
+          <div class="beo-dropzone-icon">📄</div>
+          <div class="beo-dropzone-title">Klik atau seret file BEO ke sini</div>
+          <div class="beo-dropzone-sub">Mendukung <strong>PDF</strong> (ekspor sistem hotel) dan <strong>Foto / Scan / Screenshot WhatsApp</strong> (JPG, PNG, WEBP)</div>
+        </div>
+
+        <div id="beo-file-status" class="beo-file-status"></div>
+
+        <div id="beo-raw-wrap" class="beo-raw-toggle">
+          <label for="beo-raw-text" style="font-size:0.8rem;font-weight:700;color:#475569;">Teks mentah hasil baca otomatis (bisa di-copy jika ada menu yang perlu dipindah manual):</label>
+          <textarea id="beo-raw-text" class="beo-raw-textarea" readonly></textarea>
+        </div>
+
+        <div class="beo-form-grid">
+          <div class="beo-field">
+            <label for="beo-event-name">Nama Event *</label>
+            <input type="text" id="beo-event-name" placeholder="Contoh: Rapat Kerja UMM - Dinner Hall A">
+          </div>
+          <div class="beo-field">
+            <label for="beo-event-date">Tanggal Event</label>
+            <input type="date" id="beo-event-date">
+          </div>
+          <div class="beo-field">
+            <label for="beo-layout">Layout Event</label>
+            <input type="text" id="beo-layout" placeholder="Contoh: Round Table / Classroom / U-Shape / Theater">
+          </div>
+          <div class="beo-field">
+            <label for="beo-event-time">Waktu Event</label>
+            <input type="text" id="beo-event-time" placeholder="Contoh: 08.00 - 16.00 WIB / Dinner 18.30">
+          </div>
+          <div class="beo-field">
+            <label for="beo-sales-pic">Sales Event / PIC Sales</label>
+            <input type="text" id="beo-sales-pic" placeholder="Nama PIC Sales">
+          </div>
+          <div class="beo-field">
+            <label for="beo-price-payment">Harga &amp; Kondisi Payment</label>
+            <textarea id="beo-price-payment" placeholder="Contoh: Rp 175.000/pax nett — DP 50%, pelunasan H-3"></textarea>
+          </div>
+          <div class="beo-field full-width">
+            <label for="beo-remark">Remark / Catatan Khusus</label>
+            <textarea id="beo-remark" placeholder="Contoh: VIP 5 orang, alergi udang, meja registrasi di luar..."></textarea>
+          </div>
+          <div class="beo-field">
+            <label for="beo-menu-coffee">Data Menu Coffee Break (1 baris = 1 menu)</label>
+            <textarea id="beo-menu-coffee" class="menu-textarea" placeholder="Pisang Goreng Keju&#10;Lemper Ayam&#10;Kopi Hitam&#10;Teh Hangat"></textarea>
+            <div class="beo-field-hint">Otomatis ukuran A4 Landscape (6 kartu/halaman).</div>
+          </div>
+          <div class="beo-field">
+            <label for="beo-menu-main">Data Menu Makanan Lunch / Dinner (1 baris = 1 menu)</label>
+            <textarea id="beo-menu-main" class="menu-textarea" placeholder="Nasi Putih&#10;Ayam Bakar Taliwang&#10;Beef Black Pepper&#10;Capcay Seafood"></textarea>
+            <div class="beo-field-hint">Otomatis ukuran A4 Landscape (6 kartu/halaman).</div>
+          </div>
+          <div class="beo-field full-width">
+            <label for="beo-menu-stall">Data Menu Stall (1 baris = 1 menu) — Cetak A5</label>
+            <textarea id="beo-menu-stall" class="menu-textarea" placeholder="Ronde&#10;Mini Kebab&#10;Siomay Bandung"></textarea>
+            <div class="beo-field-hint">Jika dikirim ke Food Tag, ukuran otomatis berubah ke <strong>A5 Portrait (1 kartu per halaman)</strong>.</div>
+          </div>
+        </div>
+
+        <div class="beo-btn-row">
+          <button type="button" id="beo-save-btn" class="beo-btn beo-btn-primary" onclick="saveBEOFromForm()">💾 Simpan ke Database BEO</button>
+          <button type="button" class="beo-btn" onclick="resetBEOForm()">Kosongkan Form</button>
+          <span id="beo-form-status" class="beo-status-msg"></span>
+        </div>
+      </div>
+
+      <div class="beo-card">
+        <div class="beo-card-header">
+          <div>
+            <h2>🗄 Database BEO Tersimpan</h2>
+            <span id="beo-count-label" style="font-size:0.8rem;color:#64748b;">0 BEO tersimpan</span>
+          </div>
+          <div class="beo-search-bar">
+            <input type="text" id="beo-search-input" placeholder="Cari event, tanggal, sales, menu..." oninput="filterBEOList()">
+          </div>
+        </div>
+        <div id="beo-list-container" class="beo-list"></div>
+      </div>
+    </div>
+  </section>
+
   <script src="assets/js/router.js"></script>
   <script src="modules/food-tag/js/tag-generator.js"></script>
+  <script src="modules/food-tag/js/menu-events.js"></script>
   <script src="modules/food-tag/js/print-handler.js"></script>
   <script src="modules/checklist-jobdesc/js/checklist-logic.js"></script>
+  <script src="modules/beo-manager/js/beo-db.js"></script>
+  <script src="modules/beo-manager/js/beo-parser.js"></script>
+  <script src="modules/beo-manager/js/beo-ui.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       initFoodTagGenerator('assets/images/');
+      initEventPresets();
       initChecklist('assets/images/logo-rayz.jpg');
+      initBEOManager();
     });
   </script>
 </body>

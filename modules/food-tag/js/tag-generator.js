@@ -1,6 +1,6 @@
 let currentTheme = 'legacy';
 let currentSize = '8.9x5.9';
-let totalPages = 1;
+let activePages = [1];
 let imgBasePath = 'assets/images/';
 
 function initFoodTagGenerator(basePath) {
@@ -12,30 +12,68 @@ function selectTheme(btn) {
   document.querySelectorAll('#design-selector .btn-opt').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   currentTheme = btn.getAttribute('data-theme');
-  renderPages();
+  renderPagesWithPreservedText();
 }
 
 function selectSize(btn) {
+  const existingTexts = getExistingTagTexts();
   document.querySelectorAll('#size-selector .btn-opt').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   currentSize = btn.getAttribute('data-size');
+
+  const lastFilledIdx = existingTexts.reduce((last, html, idx) => {
+    const plain = html.replace(/<br\s*\/?>/gi, '').replace(/&nbsp;/gi, ' ').trim();
+    return plain.length > 0 ? idx : last;
+  }, -1);
+
+  const cardsPerPage = currentSize === '18.5x13.8' ? 1 : 6;
+  const neededPages = Math.max(1, Math.ceil((lastFilledIdx + 1) / cardsPerPage));
+  if (lastFilledIdx >= 0) {
+    activePages = Array.from({ length: neededPages }, (_, i) => i + 1);
+  }
+
   renderPages();
+  restoreTagTexts(existingTexts);
 }
 
 function addOnePage() {
-  totalPages += 1;
-  renderPages();
+  const nextPage = activePages.length > 0 ? Math.max(...activePages) + 1 : 1;
+  activePages.push(nextPage);
+  renderPagesWithPreservedText();
 }
 
-function addPage() {
-  addOnePage();
+function addPage(pageNum) {
+  if (!activePages.includes(pageNum)) {
+    activePages.push(pageNum);
+    activePages.sort((a, b) => a - b);
+    renderPagesWithPreservedText();
+  }
 }
 
 function clearAllTags() {
-  totalPages = 1;
-  const container = document.getElementById('pages-container');
-  if (container) container.innerHTML = '';
+  activePages = [1];
+  const select = document.getElementById('event-preset-select');
+  if (select) select.value = '';
+  const statusEl = document.getElementById('event-status-msg');
+  if (statusEl) statusEl.textContent = '';
   renderPages();
+}
+
+function getExistingTagTexts() {
+  return Array.from(document.querySelectorAll('#pages-container .tag-input-area')).map(el => el.innerHTML);
+}
+
+function restoreTagTexts(texts) {
+  const newInputs = document.querySelectorAll('#pages-container .tag-input-area');
+  texts.forEach((html, idx) => {
+    if (newInputs[idx]) newInputs[idx].innerHTML = html;
+  });
+}
+
+function renderPagesWithPreservedText() {
+  const existingTexts = getExistingTagTexts();
+  renderPages();
+  restoreTagTexts(existingTexts);
 }
 
 function buildCardInnerHTML(theme) {
@@ -44,7 +82,7 @@ function buildCardInnerHTML(theme) {
       <div class="sunshine-top">
         <img src="${imgBasePath}logo-sunshine.png" alt="Sunshine">
       </div>
-      <div class="sunshine-band" style="background-image: url('${imgBasePath}bg-sunshine.png');">
+      <div class="sunshine-band">
         <div class="tag-input-area" contenteditable="true" data-placeholder="Ketik Disini..."></div>
       </div>
       <div class="sunshine-bottom">
@@ -88,8 +126,6 @@ function buildCardInnerHTML(theme) {
 function renderPages() {
   const container = document.getElementById('pages-container');
   if (!container) return;
-
-  const savedTexts = Array.from(container.querySelectorAll('.tag-input-area')).map(el => el.innerHTML);
   container.innerHTML = '';
 
   const isA5 = currentSize === '18.5x13.8';
@@ -98,8 +134,7 @@ function renderPages() {
   const sizeClass = 'size-' + currentSize.replace('.', '_').replace('.', '_');
   const themeWrapperClass = (currentTheme === 'sunshine') ? 'theme-sunshine' : 'theme-standard-top';
 
-  let cardIndex = 0;
-  for (let p = 1; p <= totalPages; p++) {
+  activePages.forEach(() => {
     const pageDiv = document.createElement('div');
     pageDiv.className = `print-page ${pageClass}`;
 
@@ -107,13 +142,8 @@ function renderPages() {
       const card = document.createElement('div');
       card.className = `food-tag ${themeWrapperClass} ${sizeClass}`;
       card.innerHTML = buildCardInnerHTML(currentTheme);
-      const inputArea = card.querySelector('.tag-input-area');
-      if (inputArea && savedTexts[cardIndex]) {
-        inputArea.innerHTML = savedTexts[cardIndex];
-      }
-      cardIndex++;
       pageDiv.appendChild(card);
     }
     container.appendChild(pageDiv);
-  }
+  });
 }

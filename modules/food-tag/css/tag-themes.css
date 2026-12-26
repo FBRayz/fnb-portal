@@ -34,7 +34,6 @@
   height: 6px;
   background: #111827;
   width: 96%;
-  
 }
 .bottom-bar-legacy .line-main {
   height: 8px;
@@ -53,7 +52,7 @@
 
 .bottom-bar-sky {
   position: absolute;
-  bottom: 8px; /* Atur jarak dari sisi paling bawah kartu di sini */
+  bottom: 8px;
   left: 0;
   width: 100%;
 }
@@ -77,8 +76,8 @@
   height: 24%;
   display: flex;
   justify-content: flex-end;
-  align-items: center;
-  padding: 6px 12px 2px 12px;
+  align-items: flex-start;
+  padding: 8px 12px 2px 12px;
   background: #ffffff;
 }
 
@@ -100,8 +99,6 @@
   align-items: center;
   justify-content: center;
   padding: 0 12px;
-  -webkit-print-color-adjust: exact;
-  print-color-adjust: exact;
 }
 
 .theme-sunshine .sunshine-band .tag-input-area {
@@ -127,9 +124,136 @@
   object-fit: contain;
 }
 
-.size-18_5x13_8 .bottom-bar-legacy { bottom: 18px; }
-.size-18_5x13_8 .bottom-bar-legacy .line-top { height: 4px; }
-.size-18_5x13_8 .bottom-bar-legacy .line-main { height: 16px; }
-.size-18_5x13_8 .bottom-bar-banquet { bottom: 18px; height: 16px; }
-.size-18_5x13_8 .bottom-bar-sky .line-gold { height: 16px; }
-.size-18_5x13_8 .bottom-bar-sky .line-black { height: 8px; }
+/* === DESAIN KHUSUS A5 PORTRAIT (SESUAI REFERENSI & OUTLET MASING-MASING) === */
+.food-tag.size-18_5x13_8.theme-standard-top {
+  padding: 0 !important;
+  justify-content: flex-start !important;
+  background: #ffffff !important;
+}
+
+.food-tag.size-18_5x13_8.theme-standard-top .top-logo-wrap {
+  position: absolute;
+  top: 23%;
+  left: 7%;
+  height: 15% !important;
+  width: auto;
+  padding: 0 !important;
+  justify-content: flex-start;
+  align-items: flex-start;
+  z-index: 2;
+}
+
+.food-tag.size-18_5x13_8.theme-standard-top .top-logo-wrap img {
+  max-height: 100% !important;
+  max-width: none !important;
+  width: auto;
+  object-fit: contain;
+}
+
+.food-tag.size-18_5x13_8.theme-standard-top .center-text-wrap {
+  position: absolute;
+  top: 38%;
+  left: 10%;
+  right: 8%;
+  height: auto;
+  padding: 0 !important;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  z-index: 2;
+}
+
+/* Bottom bar masing-masing outlet untuk A5 */
+.food-tag.size-18_5x13_8 .bottom-bar-legacy {
+  position: absolute !important;
+  bottom: 24% !important;
+  left: 0 !important;
+  width: 82% !important;
+}
+.food-tag.size-18_5x13_8 .bottom-bar-legacy .line-top {
+  height: 10px !important;
+}
+.food-tag.size-18_5x13_8 .bottom-bar-legacy .line-main {
+  height: 18px !important;
+}
+
+.food-tag.size-18_5x13_8 .bottom-bar-banquet {
+  position: absolute !important;
+  bottom: 24% !important;
+  left: 0 !important;
+  width: 78% !important;
+  height: 20px !important;
+}
+
+.food-tag.size-18_5x13_8 .bottom-bar-sky {
+  position: absolute !important;
+  bottom: 24% !important;
+  left: 0 !important;
+  width: 100% !important;
+}
+.food-tag.size-18_5x13_8 .bottom-bar-sky .line-gold {
+  height: 18px !important;
+}
+.food-tag.size-18_5x13_8 .bottom-bar-sky .line-black {
+  height: 14px !important;
+}
+
+/* Khusus Sunshine di ukuran A5: logo di pojok kanan atas, tetap pertahankan background teks & ornamen bawah */
+.food-tag.size-18_5x13_8.theme-sunshine .sunshine-top {
+  height: 24%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 18px 22px 6px 22px;
+  background: #ffffff;
+}
+
+.food-tag.size-18_5x13_8.theme-sunshine .sunshine-top img {
+  max-height: 88%;
+  max-width: 48%;
+  object-fit: contain;
+}
+
+.food-tag.size-18_5x13_8.theme-sunshine .sunshine-band {
+  height: 52%;
+  width: 100%;
+  background-color: #0d3b26;
+  background-image: url("../../../assets/images/bg-sunshine.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+}
+
+.food-tag.size-18_5x13_8.theme-sunshine .sunshine-bottom {
+  height: 24%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-end;
+  padding: 6px 22px 18px 22px;
+  background: #ffffff;
+}
+
+.food-tag.size-18_5x13_8.theme-sunshine .sunshine-bottom img {
+  max-height: 82%;
+  max-width: 42%;
+  object-fit: contain;
+}
+
+@media print {
+  .food-tag,
+  .bottom-bar-legacy,
+  .bottom-bar-legacy .line-top,
+  .bottom-bar-legacy .line-main,
+  .bottom-bar-banquet,
+  .bottom-bar-sky,
+  .bottom-bar-sky .line-gold,
+  .bottom-bar-sky .line-black,
+  .theme-sunshine .sunshine-band {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

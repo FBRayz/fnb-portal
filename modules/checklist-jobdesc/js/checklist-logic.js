@@ -3,7 +3,7 @@ const checklistData = {
     outletTitle: "Sky Roof Top",
     metaFields: [
       { label: "Staff In Charge", key: "staff" },
-      { label: "Midle", key: "midle" },
+      { label: "Middle", key: "midle" },
       { label: "Afternoon/Split", key: "afternoon" }
     ],
     hasShiftCol: true,
@@ -12,15 +12,15 @@ const checklistData = {
     groups: [
       {
         no: "1",
-        shift: "morning/Midle",
-        jobDesc: "D.Preparation at sky",
+        shift: "Morning/Middle",
+        jobDesc: "A. Preparation at Sky",
         tasks: [
           "-Cleaning table and chair",
-          "-Set up place mate, salt and papper,tent card, Cutlery at Table (With Plastic OPP)",
+          "-Set up place mat, salt and pepper, tent card, Cutlery at Table (With Plastic OPP)",
           "-Prepare lunch/dinner buffet if any",
           "-Turn On Audio Music at sky",
-          "-Prepare and cleaning sky bar (Prepare symple syrup, biang tea,etc)",
-          "-Prepare/ set up wellcome drink and tea time",
+          "-Prepare and cleaning sky bar (Prepare simple syrup, biang tea, etc)",
+          "-Prepare/ set up welcome drink and tea time",
           "-Coordination with kitchen related sold item and special menu",
           "-Ensure stock bar is ready to sell",
           "-Make sure the tray is clean"
@@ -28,10 +28,10 @@ const checklistData = {
       },
       {
         no: "",
-        shift: "Afternoon/split",
+        shift: "Afternoon/Split",
         jobDesc: "B. Sky Operation",
         tasks: [
-          "- Handle alacarte, lunch, dinner, or banquet event"
+          "- Handle ala carte, lunch, dinner, or banquet event"
         ]
       },
       {
@@ -57,20 +57,20 @@ const checklistData = {
       { label: "Night", key: "night" }
     ],
     hasShiftCol: true,
-    signatures: ["Staff In Charge", "FBS Leader", "Fb admin"],
+    signatures: ["Staff In Charge", "FBS Leader", "FB Admin"],
     preparedLabel: "Prepared By,",
     groups: [
       {
         no: "1",
-        shift: "Midle Shift/ Split",
-        jobDesc: "D.Preparation Legacy",
+        shift: "Middle Shift/Split",
+        jobDesc: "A. Preparation Legacy",
         tasks: [
           "-Cleaning table and chair",
-          "-Set up place mate, salt and papper,tent card, Cutlery at Table (With Plastic OPP)",
+          "-Set up place mat, salt and pepper, tent card, Cutlery at Table (With Plastic OPP)",
           "-Prepare lunch buffet if any",
           "-Turn On Audio Music at Legacy Coffee Shop",
-          "-Prepare and cleaning legacy bar (Prepare symple syrup, biang tea,etc)",
-          "-Prepare Cutlery For Room Service Ready To Used (w/ Plastic OPP)",
+          "-Prepare and cleaning legacy bar (Prepare simple syrup, biang tea, etc)",
+          "-Prepare Cutlery For Room Service Ready To Use (w/ Plastic OPP)",
           "-Prepare amenities for Villa and VIP Treatment at 12.00 Noon",
           "-Coordination with kitchen related sold item and special menu",
           "-Ensure stock bar is ready to sell",
@@ -82,14 +82,14 @@ const checklistData = {
         shift: "Afternoon shift",
         jobDesc: "B. Legacy Operation",
         tasks: [
-          "- Handle alacarte, room service, lunch, dinner, or banquet event",
-          "-Do Check Floor start at 12 Noon,1 pm, 2 pm, 5 pm, 9 pm"
+          "- Handle ala carte, room service, lunch, dinner, or banquet event",
+          "-Do Check Floor start at 12 Noon, 1 pm, 2 pm, 5 pm, 9 pm"
         ]
       },
       {
         no: "",
         shift: "",
-        jobDesc: "c. Bar Closing",
+        jobDesc: "C. Bar Closing",
         tasks: [
           "-Washing tray",
           "-Polishing Cutlery, Chinaware, and Glassware",
@@ -107,19 +107,19 @@ const checklistData = {
     ],
     hasShiftCol: false,
     signatures: ["Staff In Charge", "FBS Leader", "FB Admin"],
-    preparedLabel: "Prepare By,",
+    preparedLabel: "Prepared By,",
     groups: [
       {
         no: "1",
         jobDesc: "Breakfast Preparation<br>For Night Shift",
         tasks: [
           "-Set up breakfast",
-          "-Prepare bev for breakfast (Juice, infused water, Hot Coffe, Hot Tea, Hot Jingger)",
+          "-Prepare bev for breakfast (Juice, infused water, Hot Coffee, Hot Tea, Hot Ginger)",
           "-Re-cleaning table and chair",
           "-Set up Salt and Pepper shaker",
           "-Set up Food Tag",
           "-Ensure all chinaware-glassware-cutleries on the buffet properly",
-          "-Ensure breakfast buffet ready at 5.45 Am"
+          "-Ensure breakfast buffet ready at 5.45 AM"
         ]
       },
       {
@@ -138,7 +138,7 @@ const checklistData = {
           "-Coordinate with the kitchen regarding today's menu.",
           "-Ensure the guest area is safe and free from hazards (slippery floors, cables, etc.).",
           "-Handle breakfast",
-          "-Get min 4 guest comment during breakfast time",
+          "-Get min 4 guest comments during breakfast time",
           "-Check quality and quantity food and beverage on buffet",
           "-Ensuring the buffet area does not become messy due to food spills."
         ]
@@ -152,7 +152,7 @@ const checklistData = {
           "-Cleaning Buffet Area",
           "-Do clean as you go",
           "-Clear up tableware at villa",
-          "-Re set up room dan aminities vip"
+          "-Re set up room and amenities VIP"
         ]
       },
       {
@@ -172,15 +172,15 @@ const checklistData = {
       },
       {
         no: "5",
-        jobDesc: "Preparation For Alacarte<br>For Morning Shift",
+        jobDesc: "Preparation For Ala Carte<br>For Morning Shift",
         tasks: [
-          "-Prepare and cleaning Pantry Area/ Bar (Prepare symple syrup, biang tea)",
+          "-Prepare and cleaning Pantry Area/Bar (Prepare simple syrup, biang tea)",
           "-Cleaning table and chair",
-          "-Set Up P, salt and papper, and tent card FB Promotion",
+          "-Set Up place mat, salt and pepper, and tent card FB Promotion",
           "-Prepare Cutlery For Set Up at Table (With Plastic OPP)",
-          "-Prepare Cutlery For Room Service Ready To Used (w/ Plastic OPP)",
+          "-Prepare Cutlery For Room Service Ready To Use (w/ Plastic OPP)",
           "-Coordination with kitchen related sold item and special menu",
-          "-Handle ala carte, Lunch, dinner or bqt event"
+          "-Handle ala carte, Lunch, dinner or BQT event"
         ]
       }
     ]
@@ -202,11 +202,11 @@ const checklistData = {
         shift: "Morning/Afternoon/<br>Night shift",
         jobDesc: "A. Banquet Preparation",
         tasks: [
-          "-Chek beo and memo update",
+          "-Check BEO and memo update",
           "-Prepare Event",
-          "-Make sure linen in clean and proper",
+          "-Make sure linen is clean and proper",
           "-Set up meeting kit",
-          "-Set up buffet/Stall for banquet event & buffet decoration",
+          "-Set up buffet/stall for banquet event & buffet decoration",
           "-Set up jack stand at all event",
           "-Make sure the tray is clean"
         ]
@@ -214,11 +214,11 @@ const checklistData = {
       {
         no: "",
         shift: "",
-        jobDesc: "A. Banquet Operation",
+        jobDesc: "B. Banquet Operation",
         tasks: [
           "-Handle event",
           "-Check quality and quantity food and beverage on buffet",
-          "-Get min 3 guest comment during lunch/dinner time"
+          "-Get min 3 guest comments during lunch/dinner time"
         ]
       },
       {
@@ -227,7 +227,7 @@ const checklistData = {
         jobDesc: "C. Banquet Closing",
         tasks: [
           "-Coordination with steward/kitchen to clear up buffet",
-          "-Take out table and chair, take out buffet, makesure area is clean",
+          "-Take out table and chair, take out buffet, make sure area is clean",
           "-Make sure the banquet store is tidy",
           "-Do clean as you go"
         ]
@@ -237,10 +237,10 @@ const checklistData = {
         shift: "",
         jobDesc: "D. Other",
         tasks: [
-          "-Ensure stock, meeting kit is ready at bqt store",
+          "-Ensure stock, meeting kit is ready at BQT store",
           "-Make sure the dirty linen is scheduled for laundry",
-          "-Polishing chineware, glassware, and cutlery",
-          "-Cleaning banquet area (bqt store, salasar, etc)"
+          "-Polishing chinaware, glassware, and cutlery",
+          "-Cleaning banquet area (BQT store, selasar, etc)"
         ]
       },
       {
@@ -248,7 +248,7 @@ const checklistData = {
         shift: "",
         jobDesc: "E. Today Event :",
         isTodayEvent: true,
-        tasks: ["", "", ""]
+        tasks: ["", "", "", "", "", ""]
       }
     ]
   }
@@ -256,30 +256,47 @@ const checklistData = {
 
 let currentOutlet = 'sky';
 let rayzLogoPath = 'assets/images/logo-rayz.jpg';
-const STORAGE_PREFIX = 'rayz_fbs_checklist_v4_';
+let outletStates = {};
+let isPrintingChecklist = false;
+
+function createEmptyState() {
+  return { date: '', meta: {}, statuses: {}, remarks: {}, customTasks: {} };
+}
 
 function initChecklist(logoPath) {
   if (logoPath) rayzLogoPath = logoPath;
+  // Bersihkan sisa data lama dari localStorage agar setiap refresh selalu kosong
+  try {
+    Object.keys(localStorage).forEach(k => {
+      if (k.startsWith('rayz_fbs_checklist_')) localStorage.removeItem(k);
+    });
+  } catch (e) {}
+
+  outletStates = {};
+  window.addEventListener('afterprint', () => {
+    const sheet = document.getElementById('checklist-sheet-container');
+    if (sheet) {
+      sheet.style.removeProperty('--print-scale');
+      sheet.classList.remove('print-measuring');
+    }
+    if (!isPrintingChecklist) return;
+    isPrintingChecklist = false;
+    outletStates[currentOutlet] = createEmptyState();
+    renderChecklistSheet();
+  });
+
   renderChecklistSheet();
 }
 
-function getStorageKey(outlet) {
-  return STORAGE_PREFIX + outlet;
-}
-
 function loadOutletState(outlet) {
-  try {
-    const raw = localStorage.getItem(getStorageKey(outlet));
-    return raw ? JSON.parse(raw) : { date: '', meta: {}, statuses: {}, remarks: {}, customTasks: {} };
-  } catch (e) {
-    return { date: '', meta: {}, statuses: {}, remarks: {}, customTasks: {} };
+  if (!outletStates[outlet]) {
+    outletStates[outlet] = createEmptyState();
   }
+  return outletStates[outlet];
 }
 
 function saveOutletState(outlet, state) {
-  try {
-    localStorage.setItem(getStorageKey(outlet), JSON.stringify(state));
-  } catch (e) {}
+  outletStates[outlet] = state;
 }
 
 function switchOutlet(btn) {
@@ -290,9 +307,7 @@ function switchOutlet(btn) {
 }
 
 function resetToDefaultDone() {
-  const state = loadOutletState(currentOutlet);
-  state.statuses = {};
-  saveOutletState(currentOutlet, state);
+  outletStates[currentOutlet] = createEmptyState();
   renderChecklistSheet();
 }
 
@@ -350,7 +365,7 @@ function renderChecklistSheet() {
   const container = document.getElementById('checklist-sheet-container');
   if (!container) return;
 
-  if (currentOutlet === 'sky') {
+  if (currentOutlet === 'sunshine') {
     container.classList.add('print-sky-portrait');
   } else {
     container.classList.remove('print-sky-portrait');
@@ -383,7 +398,7 @@ function renderChecklistSheet() {
         `;
       } else {
         taskCounter++;
-        const status = state.statuses[taskId] || 'done';
+        const status = state.statuses[taskId] || 'none';
         const isDone = status === 'done';
         const isNotYet = status === 'notyet';
         const savedRemark = state.remarks[taskId] || '';
@@ -450,22 +465,49 @@ function renderChecklistSheet() {
       <div>
         <div>${data.preparedLabel || '&nbsp;'}</div>
         <div class="sig-space"></div>
+        <div class="sig-name-input" contenteditable="true" data-placeholder="( Nama Staf )" onblur="saveMetaField('sig_name_0', this.innerText)">${state.meta['sig_name_0'] || ''}</div>
         <div><strong>${data.signatures[0]}</strong></div>
       </div>
       <div>
         <div>Acknowledge By,</div>
         <div class="sig-space"></div>
+        <div class="sig-name-input" contenteditable="true" data-placeholder="( Nama Leader )" onblur="saveMetaField('sig_name_1', this.innerText)">${state.meta['sig_name_1'] || ''}</div>
         <div><strong>${data.signatures[1]}</strong></div>
       </div>
       <div>
         <div>Acknowledge By,</div>
         <div class="sig-space"></div>
+        <div class="sig-name-input" contenteditable="true" data-placeholder="( Nama Admin )" onblur="saveMetaField('sig_name_2', this.innerText)">${state.meta['sig_name_2'] || ''}</div>
         <div><strong>${data.signatures[2]}</strong></div>
       </div>
     </div>
   `;
 
   updateProgressBar();
+}
+
+function applyOnePageScale(isPortrait) {
+  const sheet = document.getElementById('checklist-sheet-container');
+  if (!sheet) return;
+
+  const pxPerMm = 96 / 25.4;
+  // Gunakan batas aman sedikit di bawah area cetak bersih A4 (margin 1cm)
+  const maxW = (isPortrait ? 186 : 272) * pxPerMm;
+  const maxH = (isPortrait ? 264 : 178) * pxPerMm;
+
+  sheet.style.removeProperty('--print-scale');
+  sheet.classList.add('print-measuring');
+
+  const measuredW = sheet.scrollWidth;
+  const measuredH = sheet.scrollHeight;
+  sheet.classList.remove('print-measuring');
+
+  const scaleW = measuredW > 0 ? maxW / measuredW : 1;
+  const scaleH = measuredH > 0 ? maxH / measuredH : 1;
+  const rawScale = Math.min(1, scaleW, scaleH);
+  const finalScale = rawScale < 1 ? rawScale * 0.97 : 1;
+
+  sheet.style.setProperty('--print-scale', finalScale.toFixed(3));
 }
 
 function printChecklist() {
@@ -476,12 +518,33 @@ function printChecklist() {
     document.head.appendChild(styleTag);
   }
 
-  // Jika outlet yang aktif adalah 'sky', gunakan A4 portrait; selain itu A4 landscape
-  if (currentOutlet === 'sunshine') {
-    styleTag.innerHTML = '@media print { @page { size: A4 portrait; margin: 0.5cm; } }';
+  const isPortrait = currentOutlet === 'sunshine';
+  // Jika outlet yang aktif adalah 'sunshine', gunakan A4 portrait; selain itu A4 landscape
+  if (isPortrait) {
+    styleTag.innerHTML = '@media print { @page { size: 21cm 29.7cm; margin: 1cm !important; } }';
   } else {
-    styleTag.innerHTML = '@media print { @page { size: A4 landscape; margin: 0.4cm; } }';
+    styleTag.innerHTML = '@media print { @page { size: 29.7cm 21cm; margin: 1cm !important; } }';
   }
 
-  window.print();
+  const doPrint = () => {
+    applyOnePageScale(isPortrait);
+    isPrintingChecklist = true;
+    window.print();
+  };
+
+  if (typeof showPrintSettingNotice === 'function') {
+    showPrintSettingNotice(
+      isPortrait ? 'Setting Cetak Checklist Sunshine (A4 Portrait)' : 'Setting Cetak Checklist (A4 Landscape)',
+      [
+        { label: 'Paper Size', value: 'A4 (21 × 29,7 cm)' },
+        { label: 'Orientation', value: isPortrait ? 'Portrait (Tegak)' : 'Landscape (Mendatar)' },
+        { label: 'Margins', value: 'Default (1 cm)' },
+        { label: 'Scale / Skala', value: '100% / Default' },
+        { label: 'Headers & footers', value: 'MATIKAN (Uncheck)' }
+      ],
+      doPrint
+    );
+  } else {
+    doPrint();
+  }
 }

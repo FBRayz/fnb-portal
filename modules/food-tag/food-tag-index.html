@@ -51,6 +51,33 @@
           <button type="button" class="btn-primary" onclick="printTags()">🖨 Print / Simpan PDF</button>
         </div>
       </div>
+
+      <div class="control-group">
+        <label>Event Menu:</label>
+        <div class="btn-group" style="align-items:center;">
+          <select id="event-preset-select" class="event-select" onchange="applySelectedEvent()">
+            <option value="">-- Pilih Event Menu --</option>
+          </select>
+          <button type="button" onclick="loadSelectedEventToEditor()">✎ Edit</button>
+          <button type="button" onclick="toggleEventManager()">+ Tambah / Kelola Event</button>
+          <button type="button" class="btn-danger" onclick="deleteSelectedEvent()">Hapus</button>
+          <span id="event-status-msg" class="event-status-msg"></span>
+        </div>
+      </div>
+
+      <div id="event-manager-panel" class="event-manager-panel">
+        <div class="event-manager-grid">
+          <label for="event-name-input">Nama Event (contoh: Dinner Event 27 Des - Hall A)</label>
+          <input type="text" id="event-name-input" placeholder="Ketik nama event...">
+          <label for="event-menu-input">Daftar Menu (1 baris = 1 menu)</label>
+          <textarea id="event-menu-input" placeholder="Nasi Putih&#10;Ayam Bakar Taliwang&#10;Beef Black Pepper&#10;Capcay Seafood"></textarea>
+          <div class="event-manager-hint">Bisa langsung copy-paste dari WhatsApp atau BEO (tanda strip "-" atau nomor di awal baris otomatis dibersihkan). Data disimpan di browser ini.</div>
+          <div class="btn-group">
+            <button type="button" class="btn-primary" onclick="saveEventPreset()">💾 Simpan &amp; Isi Otomatis</button>
+            <button type="button" onclick="toggleEventManager()">Tutup</button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="print-guide-box no-print">
@@ -65,10 +92,12 @@
   </main>
 
   <script src="js/tag-generator.js"></script>
+  <script src="js/menu-events.js"></script>
   <script src="js/print-handler.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       initFoodTagGenerator('../../assets/images/');
+      initEventPresets();
     });
   </script>
 </body>
