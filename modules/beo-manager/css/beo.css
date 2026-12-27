@@ -335,8 +335,8 @@
 
 .beo-item-meta {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
   font-size: 0.82rem;
   color: #334155;
   background: #f8fafc;
@@ -357,6 +357,39 @@
   padding-left: 16px;
   line-height: 1.45;
   color: #334155;
+}
+
+.beo-payment-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  margin-top: 2px;
+}
+
+.beo-payment-table td {
+  padding: 1.5px 2px;
+  vertical-align: top;
+}
+
+.beo-payment-table td.pay-label {
+  color: #334155;
+  white-space: nowrap;
+  padding-right: 6px;
+}
+
+.beo-payment-table td.pay-sep {
+  width: 8px;
+  color: #64748b;
+}
+
+.beo-payment-table td.pay-val {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.beo-payment-table td.pay-lack {
+  color: #dc2626;
+  font-weight: 700;
 }
 
 .beo-item-menus {
@@ -455,10 +488,50 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
-@media (max-width: 768px) {
+@media screen and (max-width: 768px) {
+  .beo-card {
+    padding: 14px 12px;
+  }
+
+  .beo-card-header h2 {
+    font-size: 0.96rem;
+  }
+
   .beo-form-grid,
   .beo-item-meta,
   .beo-item-menus {
     grid-template-columns: 1fr;
+  }
+
+  .beo-field input[type="text"],
+  .beo-field input[type="date"],
+  .beo-field textarea,
+  .beo-search-bar input {
+    font-size: 16px;
+  }
+
+  .beo-search-bar,
+  .beo-search-bar input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .beo-dropzone {
+    padding: 18px 12px;
+  }
+
+  .beo-btn-row .beo-btn,
+  .beo-item-actions .beo-btn {
+    flex: 1 1 auto;
+    text-align: center;
+    min-height: 38px;
+  }
+
+  .beo-modal-box {
+    max-height: 94vh;
+  }
+
+  .beo-modal-body iframe {
+    height: 75vh;
   }
 }

@@ -79,6 +79,47 @@ body {
   padding: 16px;
 }
 
+@media screen and (max-width: 768px) {
+  .portal-header {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .portal-logo {
+    height: 34px;
+  }
+
+  .portal-brand h1 {
+    font-size: 0.98rem;
+  }
+
+  .portal-subtitle {
+    font-size: 0.76rem;
+  }
+
+  .portal-nav {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .nav-tab {
+    padding: 9px 6px;
+    font-size: 0.76rem;
+    text-align: center;
+    line-height: 1.25;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .module-section {
+    padding: 10px;
+  }
+}
+
 @media print {
   body {
     background: #ffffff;

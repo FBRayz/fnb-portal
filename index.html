@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>F&B Service Operational Portal | Rayz UMM Hotel Malang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@700&display=swap">
   <link rel="stylesheet" href="assets/css/global.css">
   <link rel="stylesheet" href="modules/food-tag/css/tag-layout.css">
   <link rel="stylesheet" href="modules/food-tag/css/tag-themes.css">
@@ -21,7 +24,7 @@
     </div>
     <nav class="portal-nav">
       <button type="button" class="nav-tab active" data-section="food-tag-section" onclick="switchTab(this)">🏷 Food Tag Generator</button>
-      <button type="button" class="nav-tab" data-section="beo-section" onclick="switchTab(this)">📋 Upload &amp; Database BEO</button>
+      <!-- SEMENTARA DINONAKTIFKAN: <button type="button" class="nav-tab" data-section="beo-section" onclick="switchTab(this)">📋 Upload &amp; Database BEO</button> -->
       <button type="button" class="nav-tab" data-section="checklist-section" onclick="switchTab(this)">☑ Checklist Jobdesc &amp; Shift</button>
     </nav>
   </header>
@@ -44,7 +47,7 @@
         <div class="btn-group">
           <button type="button" class="btn-opt active" data-size="8.9x5.9" onclick="selectSize(this)">8,9 × 5,9 cm (A4 Landscape)</button>
           <button type="button" class="btn-opt" data-size="8.4x5.5" onclick="selectSize(this)">8,4 × 5,5 cm (Banquet A4)</button>
-          <button type="button" class="btn-opt" data-size="18.5x13.8" onclick="selectSize(this)">18,5 × 13,8 cm (A5 Portrait - 1 Biji)</button>
+          <button type="button" class="btn-opt" data-size="18.5x13.8" onclick="selectSize(this)">22 × 14,9 cm (A4 Portrait - 1 Biji)</button>
         </div>
       </div>
 
@@ -88,7 +91,7 @@
     <div class="print-guide-box no-print">
       <strong>Panduan Cetak / Simpan PDF:</strong>
       <ul>
-        <li>Untuk ukuran <strong>18,5 × 13,8 cm</strong>, otomatis disetel ke kertas <strong>A5 Portrait (1 kartu per halaman)</strong>.</li>
+        <li>Untuk ukuran <strong>22 × 14,9 cm</strong>, otomatis disetel ke kertas <strong>A4 Portrait (1 kartu per halaman)</strong>.</li>
         <li>Untuk ukuran lainnya, otomatis disetel ke kertas <strong>A4 Landscape (6 kartu per halaman)</strong>.</li>
       </ul>
     </div>
@@ -132,7 +135,8 @@
         <div class="beo-card-header">
           <h2>📋 Upload &amp; Input BEO (PDF / Foto Screenshot)</h2>
           <div class="beo-btn-row" style="margin-top:0;">
-            <button type="button" class="beo-btn beo-btn-sm" onclick="handleExportBEOBackup()">⬇ Export Backup JSON</button>
+            <button type="button" class="beo-btn beo-btn-dark beo-btn-sm" onclick="handleExportGitHubDB()">☁ Export beo-records.js (GitHub)</button>
+            <button type="button" class="beo-btn beo-btn-sm" onclick="handleExportBEOBackup()">⬇ Export JSON</button>
             <label class="beo-btn beo-btn-sm" style="cursor:pointer;">
               ⬆ Import JSON
               <input type="file" accept=".json" style="display:none;" onchange="handleImportBEOBackup(this)">
@@ -190,8 +194,12 @@
             <input type="text" id="beo-sales-pic" placeholder="Nama PIC Sales">
           </div>
           <div class="beo-field">
-            <label for="beo-price-payment">Harga &amp; Kondisi Payment</label>
-            <textarea id="beo-price-payment" placeholder="Contoh: Rp 175.000/pax nett — DP 50%, pelunasan H-3"></textarea>
+            <label for="beo-price-total">Harga Event (Total Wedding Package / Total Revenue)</label>
+            <input type="text" id="beo-price-total" placeholder="Contoh: Rp 57.000.000">
+          </div>
+          <div class="beo-field full-width">
+            <label for="beo-price-payment">Payment Status</label>
+            <textarea id="beo-price-payment" style="min-height:110px;" placeholder="Deposit Received : Yes&#10;Amount : 3.000.000&#10;Lack of Payment : 54.000.000&#10;Balance Payment Due : &#10;Payment Method : Dp 1 Trf BCA 24/06/2026"></textarea>
           </div>
           <div class="beo-field full-width">
             <label for="beo-remark">Remark / Catatan Khusus</label>
@@ -241,15 +249,18 @@
   <script src="modules/food-tag/js/menu-events.js"></script>
   <script src="modules/food-tag/js/print-handler.js"></script>
   <script src="modules/checklist-jobdesc/js/checklist-logic.js"></script>
+  <!-- SEMENTARA DINONAKTIFKAN:
+  <script src="database/beo-records.js"></script>
   <script src="modules/beo-manager/js/beo-db.js"></script>
   <script src="modules/beo-manager/js/beo-parser.js"></script>
   <script src="modules/beo-manager/js/beo-ui.js"></script>
+  -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       initFoodTagGenerator('assets/images/');
       initEventPresets();
       initChecklist('assets/images/logo-rayz.jpg');
-      initBEOManager();
+      // SEMENTARA DINONAKTIFKAN: initBEOManager();
     });
   </script>
 </body>

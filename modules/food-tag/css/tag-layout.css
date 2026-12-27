@@ -160,8 +160,8 @@
 }
 
 .print-page.a5-portrait {
-  width: 14.8cm;
-  height: 21cm;
+  width: 21cm;
+  height: 29.7cm;
   grid-template-columns: 1fr;
   place-items: center;
   padding: 0;
@@ -190,14 +190,15 @@
 }
 
 .size-18_5x13_8 {
-  width: 13.8cm;
-  height: 18.5cm;
+  width: 14.9cm;
+  height: 22cm;
   transform: none !important;
 }
 
 .tag-input-area {
-  font-family: "Californian FB", Georgia, "Times New Roman", serif !important;
-  font-weight: bold !important;
+  font-family: "EB Garamond", Georgia, "Times New Roman", serif !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
   text-transform: capitalize;
   text-align: center;
   outline: none;
@@ -219,6 +220,79 @@
 
 .size-18_5x13_8 .tag-input-area {
   font-size: 38pt;
+}
+
+@media screen and (max-width: 768px) {
+  .controls-wrapper {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .control-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .control-group label {
+    min-width: 0;
+    font-size: 0.84rem;
+  }
+
+  .btn-group {
+    width: 100%;
+  }
+
+  .controls-wrapper button {
+    flex: 1 1 auto;
+    min-height: 38px;
+    font-size: 0.8rem;
+    padding: 7px 10px;
+  }
+
+  .event-select {
+    width: 100%;
+    min-width: 0;
+    font-size: 16px;
+    min-height: 40px;
+  }
+
+  .event-manager-grid input[type="text"],
+  .event-manager-grid textarea {
+    font-size: 16px;
+  }
+
+  .print-guide-box {
+    font-size: 0.8rem;
+    padding: 10px 12px;
+  }
+
+  .pages-container {
+    width: 100%;
+    max-width: 100%;
+    align-items: center;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 0 12px 0;
+  }
+
+  .print-page.a4-landscape {
+    zoom: 0.42;
+  }
+
+  .print-page.a5-portrait {
+    zoom: 0.78;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .print-page.a4-landscape {
+    zoom: 0.30;
+  }
+
+  .print-page.a5-portrait {
+    zoom: 0.60;
+  }
 }
 
 @media print {
@@ -244,32 +318,30 @@
   }
   .print-page {
     box-shadow: none !important;
-    margin: 0 !important;
+    margin: 0 auto !important;
     zoom: 1 !important;
     transform: none !important;
     box-sizing: border-box !important;
     overflow: hidden !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
-  }
-  .print-page:not(:last-child) {
-    page-break-after: always !important;
-    break-after: page !important;
-  }
-  .print-page:last-child {
     page-break-after: auto !important;
     break-after: auto !important;
   }
+  .print-page + .print-page {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
   .print-page.a4-landscape {
-    width: 29.7cm !important;
-    height: 21cm !important;
+    width: 29.3cm !important;
+    height: 20.6cm !important;
     display: grid !important;
     gap: 0 !important;
     padding: 0.8cm !important;
   }
   .print-page.a5-portrait {
-    width: 14.8cm !important;
-    height: 21cm !important;
+    width: 20.6cm !important;
+    height: 29.3cm !important;
     display: grid !important;
     place-items: center !important;
     padding: 0 !important;
@@ -297,11 +369,11 @@
     max-height: 5.5cm !important;
   }
   .size-18_5x13_8 {
-    width: 13.8cm !important;
-    min-width: 13.8cm !important;
-    max-width: 13.8cm !important;
-    height: 18.5cm !important;
-    min-height: 18.5cm !important;
-    max-height: 18.5cm !important;
+    width: 14.9cm !important;
+    min-width: 14.9cm !important;
+    max-width: 14.9cm !important;
+    height: 22cm !important;
+    min-height: 22cm !important;
+    max-height: 22cm !important;
   }
 }

@@ -103,7 +103,6 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  border-bottom: 2px solid #0f172a;
   padding-bottom: 10px;
   margin-bottom: 12px;
   gap: 6px;
@@ -232,6 +231,70 @@
   padding: 0 4px;
   outline: none;
   cursor: pointer;
+}
+
+@media screen and (max-width: 768px) {
+  .checklist-toolbar {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .outlet-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .outlet-btn {
+    padding: 9px 8px;
+    font-size: 0.8rem;
+    text-align: center;
+    min-height: 40px;
+  }
+
+  .progress-wrapper {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .checklist-actions {
+    width: 100%;
+  }
+
+  .checklist-actions button {
+    flex: 1 1 auto;
+    min-height: 40px;
+    font-size: 0.8rem;
+  }
+
+  .checklist-sheet {
+    padding: 12px 10px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .task-table {
+    min-width: 640px;
+  }
+
+  .doc-top-banner h2 {
+    font-size: 0.98rem;
+  }
+
+  .doc-top-banner h3 {
+    font-size: 0.82rem;
+  }
+
+  .chk-box {
+    width: 20px;
+    height: 20px;
+  }
+
+  .sig-section {
+    min-width: 640px;
+  }
 }
 
 /* Gaya ukur sementara sebelum cetak (identik dengan ukuran @media print) */

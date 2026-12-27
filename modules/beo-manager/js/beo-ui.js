@@ -205,6 +205,7 @@ function fillBEOFormFromParsed(parsed, overwrite = false) {
   setVal('beo-layout', parsed.layout);
   setVal('beo-event-time', parsed.eventTime);
   setVal('beo-sales-pic', parsed.salesPic);
+  setVal('beo-price-total', parsed.totalPrice);
   setVal('beo-price-payment', parsed.pricePayment);
   setVal('beo-remark', parsed.remark);
   setVal('beo-menu-coffee', parsed.coffeeBreakMenus);
@@ -217,7 +218,7 @@ function resetBEOForm() {
   beoCurrentFile = null;
   [
     'beo-event-name', 'beo-event-date', 'beo-layout', 'beo-event-time',
-    'beo-sales-pic', 'beo-price-payment', 'beo-remark',
+    'beo-sales-pic', 'beo-price-total', 'beo-price-payment', 'beo-remark',
     'beo-menu-coffee', 'beo-menu-main', 'beo-menu-stall', 'beo-raw-text'
   ].forEach(id => {
     const el = document.getElementById(id);
@@ -257,6 +258,7 @@ async function saveBEOFromForm() {
     layout: (document.getElementById('beo-layout')?.value || '').trim(),
     eventTime: (document.getElementById('beo-event-time')?.value || '').trim(),
     remark: (document.getElementById('beo-remark')?.value || '').trim(),
+    totalPrice: (document.getElementById('beo-price-total')?.value || '').trim(),
     pricePayment: (document.getElementById('beo-price-payment')?.value || '').trim(),
     salesPic: (document.getElementById('beo-sales-pic')?.value || '').trim(),
     coffeeBreakMenus: cleanLinesSimple(document.getElementById('beo-menu-coffee')?.value || ''),
@@ -303,7 +305,7 @@ function filterBEOList() {
   const filtered = beoAllCache.filter(item => {
     const hay = [
       item.eventName, item.eventDate, item.layout, item.salesPic,
-      item.remark, item.pricePayment,
+      item.totalPrice, item.remark, item.pricePayment,
       ...(item.coffeeBreakMenus || []),
       ...(item.mainMenus || []),
       ...(item.stallMenus || [])
@@ -328,6 +330,61 @@ function formatRemarkListHTML(rawRemark) {
     .filter(Boolean);
   if (lines.length === 0) return '-';
   return `<ul class="beo-remark-list">${lines.map(l => `<li>${escapeHTML(l)}</li>`).join('')}</ul>`;
+}
+
+function formatPaymentStatusHTML(rawPayment) {
+  const text = String(rawPayment || '').trim();
+  if (!text) return '-';
+
+  const fields = [
+    { key: 'deposit', label: 'Deposit Received', pattern: /^deposit\s*received\s*[:\-]\s*(.*)/i },
+    { key: 'amount', label: 'Amount', pattern: /^amount\s*[:\-]\s*(.*)/i },
+    { key: 'lack', label: 'Lack of Payment', pattern: /^lack\s*of\s*payment\s*[:\-]\s*(.*)/i },
+    { key: 'due', label: 'Balance Payment Due', pattern: /^balance\s*payment\s*due\s*[:\-]\s*(.*)/i },
+    { key: 'method', label: 'Payment Method', pattern: /^payment\s*method\s*[:\-]\s*(.*)/i }
+  ];
+
+  const extracted = {};
+  const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  let matchedAny = false;
+
+  lines.forEach(line => {
+    for (const f of fields) {
+      const m = line.match(f.pattern);
+      if (m) {
+        extracted[f.key] = (m[1] || '').trim();
+        matchedAny = true;
+        break;
+      }
+    }
+  });
+
+  if (!matchedAny) {
+    return escapeHTML(text).replace(/\n/g, '<br>');
+  }
+
+  const rows = fields.map(f => {
+    let valHTML = escapeHTML(extracted[f.key] || '');
+    let valClass = 'pay-val';
+
+    if (f.key === 'deposit') {
+      const lower = (extracted.deposit || '').toLowerCase();
+      if (lower.includes('yes') || lower.includes('ya')) {
+        valHTML = '☑ Yes &nbsp; ☐ No';
+      } else if (lower.includes('no') || lower.includes('tidak')) {
+        valHTML = '☐ Yes &nbsp; ☑ No';
+      } else {
+        valHTML = '☐ Yes &nbsp; ☐ No';
+      }
+      valClass = 'pay-val';
+    } else if (f.key === 'lack' && extracted.lack) {
+      valClass = 'pay-lack';
+    }
+
+    return `<tr><td class="pay-label">${f.label}</td><td class="pay-sep">:</td><td class="${valClass}">${valHTML}</td></tr>`;
+  }).join('');
+
+  return `<table class="beo-payment-table">${rows}</table>`;
 }
 
 function renderBEOList(list) {
@@ -355,7 +412,11 @@ function renderBEOList(list) {
       ? `<ul>${stallMenus.map(m => `<li>${escapeHTML(m)}</li>`).join('')}</ul>`
       : '<span style="color:#94a3b8;font-size:0.78rem;">Belum ada menu stall</span>';
 
-    const fileBadge = item.fileBlob
+    const hasFile = Boolean(item.fileBlob || item.fileUrl);
+    const sourceBadge = item.source === 'github'
+      ? '<span class="beo-badge green">☁ GitHub DB</span>'
+      : '<span class="beo-badge">💻 Lokal Browser</span>';
+    const fileBadge = hasFile
       ? `<span class="beo-badge green">📎 ${escapeHTML(item.fileName || 'File Terlampir')}</span>`
       : '<span class="beo-badge">Input Manual</span>';
 
@@ -365,6 +426,7 @@ function renderBEOList(list) {
           <div>
             <div class="beo-item-title">${escapeHTML(item.eventName)}</div>
             <div class="beo-item-badges">
+              ${sourceBadge}
               ${item.eventDate ? `<span class="beo-badge amber">📅 ${escapeHTML(item.eventDate)}</span>` : ''}
               ${item.eventTime ? `<span class="beo-badge">🕒 ${escapeHTML(item.eventTime)}</span>` : ''}
               ${item.layout ? `<span class="beo-badge">🪑 ${escapeHTML(item.layout)}</span>` : ''}
@@ -375,7 +437,8 @@ function renderBEOList(list) {
 
         <div class="beo-item-meta">
           <div><strong>Sales / PIC</strong>${escapeHTML(item.salesPic || '-')}</div>
-          <div><strong>Harga &amp; Kondisi Payment</strong>${escapeHTML(item.pricePayment || '-').replace(/\n/g, '<br>')}</div>
+          <div><strong>Harga Event</strong><span style="font-weight:700;color:#0f172a;">${escapeHTML(item.totalPrice || '-')}</span></div>
+          <div><strong>Payment Status</strong>${formatPaymentStatusHTML(item.pricePayment)}</div>
           <div><strong>Remark</strong>${formatRemarkListHTML(item.remark)}</div>
         </div>
 
@@ -397,7 +460,7 @@ function renderBEOList(list) {
         <div class="beo-item-actions">
           ${mainMenus.length > 0 ? `<button type="button" class="beo-btn beo-btn-primary beo-btn-sm" onclick="sendBEOMenuToFoodTag('${item.id}', 'main')">🏷 Food Tag: Lunch/Dinner</button>` : ''}
           ${stallMenus.length > 0 ? `<button type="button" class="beo-btn beo-btn-dark beo-btn-sm" onclick="sendBEOMenuToFoodTag('${item.id}', 'stall')">🏷 Food Tag: Stall (A5)</button>` : ''}
-          ${item.fileBlob ? `<button type="button" class="beo-btn beo-btn-sm" onclick="previewBEOFile('${item.id}')">👁 Lihat File PDF/Foto</button>` : ''}
+          ${hasFile ? `<button type="button" class="beo-btn beo-btn-sm" onclick="previewBEOFile('${item.id}')">👁 Lihat File PDF/Foto</button>` : ''}
           <button type="button" class="beo-btn beo-btn-sm" onclick="editBEORecord('${item.id}')">✎ Edit</button>
           <button type="button" class="beo-btn beo-btn-danger beo-btn-sm" onclick="deleteBEORecord('${item.id}')">Hapus</button>
         </div>
@@ -418,6 +481,7 @@ async function editBEORecord(id) {
   document.getElementById('beo-layout').value = item.layout || '';
   document.getElementById('beo-event-time').value = item.eventTime || '';
   document.getElementById('beo-sales-pic').value = item.salesPic || '';
+  document.getElementById('beo-price-total').value = item.totalPrice || '';
   document.getElementById('beo-price-payment').value = item.pricePayment || '';
   document.getElementById('beo-remark').value = item.remark || '';
   document.getElementById('beo-menu-coffee').value = (item.coffeeBreakMenus || []).join('\n');
@@ -427,7 +491,7 @@ async function editBEORecord(id) {
   const saveBtn = document.getElementById('beo-save-btn');
   if (saveBtn) saveBtn.textContent = '💾 Update Data BEO';
   setBEOFileStatus(
-    item.fileBlob
+    (item.fileBlob || item.fileUrl)
       ? `Mengedit "${item.eventName}". File lama "${item.fileName}" tetap tersimpan jika tidak upload file baru.`
       : `Mengedit "${item.eventName}" (belum ada lampiran file).`,
     'success'
@@ -438,17 +502,22 @@ async function editBEORecord(id) {
 async function deleteBEORecord(id) {
   const item = await dbGetBEOById(id);
   if (!item) return;
-  if (!confirm(`Hapus BEO "${item.eventName}" beserta lampiran filenya dari database ini?`)) return;
+  if (item.source === 'github') {
+    alert(`BEO "${item.eventName}" berasal dari database GitHub (database/beo-records.js). Untuk menghapus permanen dari semua perangkat, hapus datanya di file database/beo-records.js lalu commit/upload ulang ke GitHub.`);
+    return;
+  }
+  if (!confirm(`Hapus BEO "${item.eventName}" beserta lampiran filenya dari database lokal browser ini?`)) return;
   await dbDeleteBEO(id);
   await refreshBEOList();
 }
 
 async function previewBEOFile(id) {
   const item = await dbGetBEOById(id);
-  if (!item || !item.fileBlob) return;
+  if (!item || (!item.fileBlob && !item.fileUrl)) return;
 
-  const url = URL.createObjectURL(item.fileBlob);
-  const isPDF = item.fileType === 'application/pdf' || (item.fileName || '').toLowerCase().endsWith('.pdf');
+  const isLocalBlob = Boolean(item.fileBlob);
+  const url = isLocalBlob ? URL.createObjectURL(item.fileBlob) : item.fileUrl;
+  const isPDF = item.fileType === 'application/pdf' || (item.fileName || item.fileUrl || '').toLowerCase().endsWith('.pdf');
 
   const overlay = document.createElement('div');
   overlay.className = 'beo-modal-overlay';
@@ -468,7 +537,7 @@ async function previewBEOFile(id) {
   `;
   document.body.appendChild(overlay);
   const close = () => {
-    URL.revokeObjectURL(url);
+    if (isLocalBlob) URL.revokeObjectURL(url);
     overlay.remove();
   };
   document.getElementById('beo-modal-close').onclick = close;
@@ -533,6 +602,19 @@ async function sendBEOMenuToFoodTag(id, menuType) {
     showEventStatus(`Menu BEO "${presetName}" (${cleanTagItems.length} menu) siap dicetak${sizeNote}!`);
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+async function handleExportGitHubDB() {
+  if (typeof dbExportGitHubJS !== 'function') return;
+  const jsContent = await dbExportGitHubJS();
+  const blob = new Blob([jsContent], { type: 'application/javascript' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'beo-records.js';
+  a.click();
+  URL.revokeObjectURL(url);
+  setBEOFormStatus('File beo-records.js berhasil diunduh! Upload ke folder database/ di GitHub dan taruh PDF aslinya di folder database/pdfs/.');
 }
 
 async function handleExportBEOBackup() {

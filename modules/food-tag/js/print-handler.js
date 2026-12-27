@@ -35,22 +35,22 @@ function showPrintSettingNotice(title, items, onConfirm) {
 }
 
 function printTags() {
-  const isA5 = currentSize === '18.5x13.8';
+  const isSingleCard = currentSize === '18.5x13.8';
   let styleTag = document.getElementById('dynamic-page-orientation');
   if (!styleTag) {
     styleTag = document.createElement('style');
     styleTag.id = 'dynamic-page-orientation';
     document.head.appendChild(styleTag);
   }
-  styleTag.innerHTML = isA5
-    ? '@media print { @page { size: 14.8cm 21cm; margin: 0mm !important; } }'
+  styleTag.innerHTML = isSingleCard
+    ? '@media print { @page { size: 21cm 29.7cm; margin: 0mm !important; } }'
     : '@media print { @page { size: 29.7cm 21cm; margin: 0mm !important; } }';
 
   showPrintSettingNotice(
-    isA5 ? 'Setting Cetak Food Tag (A5 Portrait)' : 'Setting Cetak Food Tag (A4 Landscape)',
+    isSingleCard ? 'Setting Cetak Food Tag 22 × 14,9 cm (A4 Portrait)' : 'Setting Cetak Food Tag (A4 Landscape)',
     [
-      { label: 'Paper Size', value: isA5 ? 'A5 (14,8 × 21 cm)' : 'A4 (29,7 × 21 cm)' },
-      { label: 'Orientation', value: isA5 ? 'Portrait' : 'Landscape' },
+      { label: 'Paper Size', value: 'A4 (21 × 29,7 cm)' },
+      { label: 'Orientation', value: isSingleCard ? 'Portrait (Tegak)' : 'Landscape (Mendatar)' },
       { label: 'Margins', value: 'None (0 mm)' },
       { label: 'Scale / Skala', value: '100% / Default (JANGAN Fit to page!)' },
       { label: 'Headers & footers', value: 'MATIKAN (Uncheck)' }

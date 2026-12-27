@@ -27,7 +27,7 @@ async function extractBEOWithGeminiAI(file, apiKey, onProgress) {
 
   const prompt = [
     'Baca dokumen BEO (Banquet Event Order) hotel ini dengan teliti.',
-    'Ekstrak data penting untuk tim F&B Service ke dalam format JSON dengan tepat.',
+    'Ekstrak data penting untuk tim F&B Service ke dalam format JSON sesuai schema.',
     'Jika suatu informasi tidak tertulis di dokumen, isi dengan string kosong "" atau array kosong [].',
     'Jangan mengarang data yang tidak ada di dokumen.',
     'Untuk tanggal event, ubah ke format YYYY-MM-DD jika memungkinkan.',
@@ -35,21 +35,36 @@ async function extractBEOWithGeminiAI(file, apiKey, onProgress) {
     'Pisahkan menu yang berada di bagian Stall / Food Stall / Live Cooking / Gubukan ke dalam array "stallMenus" (jangan duplikasi ke mainMenus atau coffeeBreakMenus).',
     'PENTING: Jangan tulis jumlah pax / porsi / orang di dalam coffeeBreakMenus, mainMenus, atau stallMenus (contoh: tulis "Ronde" saja, BUKAN "Ronde 100 Pax"; tulis "Mini Kebab" saja, BUKAN "Mini Kebab 50 Pax"). Jangan pindahkan jumlah pax menu tersebut ke kolom "remark".',
     'Untuk bagian "remark", pisahkan setiap poin catatan menjadi baris baru (\\n) tanpa tanda strip atau nomor di awal agar mudah ditampilkan sebagai list.',
-    'Kembalikan HANYA JSON valid dengan key persis seperti ini:',
-    '{',
-    '  "eventName": "",',
-    '  "eventDate": "",',
-    '  "layout": "",',
-    '  "eventTime": "",',
-    '  "salesPic": "",',
-    '  "pricePayment": "",',
-    '  "remark": "",',
-    '  "coffeeBreakMenus": [],',
-    '  "mainMenus": [],',
-    '  "stallMenus": [],',
-    '  "rawSummary": ""',
-    '}'
+    'Untuk bagian "totalPrice" (Harga Event terpisah): jika event bertipe Wedding ambil dari "Total Wedding Package"; jika event bertipe Meeting ambil dari "Total Revenue"; selain itu ambil total harga paket jika tertulis (contoh: 57.000.000).',
+    'Untuk bagian "pricePayment" (Payment Status), format HARUS persis 5 baris terpisah dari totalPrice (ambil murni dari bagian Payment Status di BEO, kosongkan nilai jika tidak tertulis):',
+    'Deposit Received : Yes atau No (atau kosong jika tidak tercentang)',
+    'Amount : nominal uang asli pada baris Amount di Payment Status (contoh 3.000.000)',
+    'Lack of Payment : nominal sisa pembayaran (contoh 54.000.000)',
+    'Balance Payment Due : tanggal jatuh tempo jika ada',
+    'Payment Method : metode/keterangan pembayaran (contoh Dp 1 Trf BCA 24/06/2026)',
+    'Jangan gunakan tanda kutip ganda (") di dalam isi teks string.'
   ].join('\n');
+
+  const responseSchema = {
+    type: 'OBJECT',
+    properties: {
+      eventName: { type: 'STRING' },
+      eventDate: { type: 'STRING' },
+      layout: { type: 'STRING' },
+      eventTime: { type: 'STRING' },
+      salesPic: { type: 'STRING' },
+      totalPrice: { type: 'STRING' },
+      pricePayment: { type: 'STRING' },
+      remark: { type: 'STRING' },
+      coffeeBreakMenus: { type: 'ARRAY', items: { type: 'STRING' } },
+      mainMenus: { type: 'ARRAY', items: { type: 'STRING' } },
+      stallMenus: { type: 'ARRAY', items: { type: 'STRING' } }
+    },
+    required: [
+      'eventName', 'eventDate', 'layout', 'eventTime', 'salesPic',
+      'totalPrice', 'pricePayment', 'remark', 'coffeeBreakMenus', 'mainMenus', 'stallMenus'
+    ]
+  };
 
   if (onProgress) onProgress('AI sedang membaca isi & daftar menu BEO...');
   const response = await fetch(`${GEMINI_API_ENDPOINT}?key=${encodeURIComponent(apiKey.trim())}`, {
@@ -65,8 +80,10 @@ async function extractBEOWithGeminiAI(file, apiKey, onProgress) {
         }
       ],
       generationConfig: {
-        temperature: 0.1,
-        responseMimeType: 'application/json'
+        temperature: 0,
+        maxOutputTokens: 4096,
+        responseMimeType: 'application/json',
+        responseSchema
       }
     })
   });
@@ -96,8 +113,7 @@ async function extractBEOWithGeminiAI(file, apiKey, onProgress) {
     throw new Error('AI tidak mengembalikan teks hasil pembacaan.');
   }
 
-  const cleanedJson = textPart.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
-  const parsed = JSON.parse(cleanedJson);
+  const parsed = safeParseAIJson(textPart);
 
   return {
     eventName: String(parsed.eventName || '').trim(),
@@ -105,6 +121,7 @@ async function extractBEOWithGeminiAI(file, apiKey, onProgress) {
     layout: String(parsed.layout || '').trim(),
     eventTime: String(parsed.eventTime || '').trim(),
     salesPic: String(parsed.salesPic || '').trim(),
+    totalPrice: String(parsed.totalPrice || '').trim(),
     pricePayment: String(parsed.pricePayment || '').trim(),
     remark: String(parsed.remark || '').trim(),
     coffeeBreakMenus: Array.isArray(parsed.coffeeBreakMenus)
@@ -116,8 +133,31 @@ async function extractBEOWithGeminiAI(file, apiKey, onProgress) {
     stallMenus: Array.isArray(parsed.stallMenus)
       ? cleanParsedMenuLines(parsed.stallMenus.map(String)).join('\n')
       : String(parsed.stallMenus || '').trim(),
-    rawText: String(parsed.rawSummary || cleanedJson)
+    rawText: JSON.stringify(parsed, null, 2)
   };
+}
+
+function safeParseAIJson(rawText) {
+  let cleaned = String(rawText || '')
+    .replace(/^```json\s*/i, '')
+    .replace(/^```\s*/i, '')
+    .replace(/```\s*$/i, '')
+    .trim();
+
+  // Ambil blok objek JSON terluar saja
+  const firstBrace = cleaned.indexOf('{');
+  const lastBrace = cleaned.lastIndexOf('}');
+  if (firstBrace !== -1 && lastBrace > firstBrace) {
+    cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+  }
+
+  try {
+    return JSON.parse(cleaned);
+  } catch (firstErr) {
+    // Perbaikan ringan: hapus koma berlebih sebelum } atau ]
+    const fixed = cleaned.replace(/,\s*([}\]])/g, '$1');
+    return JSON.parse(fixed);
+  }
 }
 
 function loadExternalScript(src, globalCheck) {
