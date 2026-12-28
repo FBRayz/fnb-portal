@@ -196,16 +196,18 @@
 }
 
 .tag-input-area {
-    text-transform: capitalize;
-    text-align: center;
-    width: 100%;
-    overflow-wrap: break-word;
-    cursor: text;
-    line-height: 1.2;
-    font-family: "Californian FB", Georgia, "Times New Roman", serif !important;
-    outline: none;
+  text-transform: capitalize;
+  text-align: center;
+  width: 100%;
+  max-width: 100%;
+  overflow-wrap: anywhere;       /* aman juga untuk string tanpa spasi seperti "Aaaaa..." */
+  word-break: break-word;
+  cursor: text;
+  line-height: 1.12;             /* sedikit lebih rapat dari 1.2 */
+  font-family: "Californian FB", Georgia, "Times New Roman", serif !important;
+  font-weight: bold !important;
+  outline: none;
 }
-
 
 .tag-input-area:empty::before {
   content: attr(data-placeholder);
@@ -214,7 +216,7 @@
 
 .size-8_9x5_9 .tag-input-area,
 .size-8_4x5_5 .tag-input-area {
-  font-size: 28pt;
+  font-size: clamp(16pt, 4.2vw, 26pt); /* atau pertahankan 24–26pt untuk kartu kecil */
 }
 
 .size-18_5x13_8 .tag-input-area {
