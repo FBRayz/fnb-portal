@@ -23,7 +23,6 @@
   align-items: center;
   justify-content: center;
   padding: 4px 8px 23px 8px;     /* ruang aman di atas bottom-bar (8px + 14px + margin) */
-  overflow: hidden;
   box-sizing: border-box;
 }
 
