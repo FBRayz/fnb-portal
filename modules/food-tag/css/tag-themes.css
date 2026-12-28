@@ -18,10 +18,13 @@
 
 .theme-standard-top .center-text-wrap {
   flex: 1;
+  min-height: 0;               /* penting agar flex item bisa menyusut */
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0px 0px 0px 12px;
+  padding: 4px 8px 26px 8px;     /* ruang aman di atas bottom-bar (8px + 14px + margin) */
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .bottom-bar-legacy {
