@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="modules/food-tag/css/tag-themes.css">
   <link rel="stylesheet" href="modules/checklist-jobdesc/css/checklist.css">
   <link rel="stylesheet" href="modules/beo-manager/css/beo.css">
+  <link rel="stylesheet" href="modules/closing-bill/css/closing-bill.css">
 </head>
 <body>
   <header class="portal-header no-print">
@@ -26,6 +27,7 @@
       <button type="button" class="nav-tab active" data-section="food-tag-section" onclick="switchTab(this)">🏷 Food Tag Generator</button>
       <!-- SEMENTARA DINONAKTIFKAN: <button type="button" class="nav-tab" data-section="beo-section" onclick="switchTab(this)">📋 Upload &amp; Database BEO</button> -->
       <button type="button" class="nav-tab" data-section="checklist-section" onclick="switchTab(this)">☑ Checklist Jobdesc &amp; Shift</button>
+      <button type="button" class="nav-tab" data-section="closing-bill-section" onclick="switchTab(this)">🧾 Closing Bill F&amp;B</button>
     </nav>
   </header>
 
@@ -244,6 +246,35 @@
     </div>
   </section>
 
+  <!-- MODUL 4: CLOSING BILL F&B (CETAK 2 PDF RESMI) -->
+  <section id="closing-bill-section" class="module-section no-print" style="display:none;">
+    <div class="cb-wrapper">
+      <div class="cb-card">
+        <div class="cb-card-header">
+          <h2>🧾 Cetak Closing Bill F&amp;B</h2>
+        </div>
+        <div class="cb-template-grid">
+          <div class="cb-template-card">
+            <div class="cb-template-title">1. Bill Control Report</div>
+            <div class="cb-template-desc">PT. Manajemen Hotel UMM — Rayz UMM Hotel Malang (1 halaman PDF siap cetak).</div>
+            <div class="cb-btn-row">
+              <button type="button" class="cb-btn cb-btn-dark" onclick="printClosingPDF('database/closing-bill-templates/Bill Control Report-Yan.pdf')">🖨 Cetak Bill Control Report</button>
+              <a href="database/closing-bill-templates/Bill Control Report-Yan.pdf" download class="cb-btn">⬇ Download</a>
+            </div>
+          </div>
+          <div class="cb-template-card">
+            <div class="cb-template-title">2. Captain Order Control Report</div>
+            <div class="cb-template-desc">PT. Manajemen Hotel UMM — Rayz UMM Hotel Malang (1 halaman PDF siap cetak).</div>
+            <div class="cb-btn-row">
+              <button type="button" class="cb-btn cb-btn-dark" onclick="printClosingPDF('database/closing-bill-templates/CO Control Report-Yan-3.pdf')">🖨 Cetak CO Control Report</button>
+              <a href="database/closing-bill-templates/CO Control Report-Yan-3.pdf" download class="cb-btn">⬇ Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <script src="assets/js/router.js"></script>
   <script src="modules/food-tag/js/tag-generator.js"></script>
   <script src="modules/food-tag/js/menu-events.js"></script>
@@ -256,6 +287,29 @@
   <script src="modules/beo-manager/js/beo-ui.js"></script>
   -->
   <script>
+    function printClosingPDF(pdfPath) {
+      let iframe = document.getElementById('closing-pdf-print-frame');
+      if (iframe) iframe.remove();
+
+      iframe = document.createElement('iframe');
+      iframe.id = 'closing-pdf-print-frame';
+      iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden;';
+      iframe.src = pdfPath;
+
+      iframe.onload = () => {
+        setTimeout(() => {
+          try {
+            iframe.contentWindow.focus();
+            iframe.contentWindow.print();
+          } catch (e) {
+            window.open(pdfPath, '_blank');
+          }
+        }, 300);
+      };
+
+      document.body.appendChild(iframe);
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       initFoodTagGenerator('assets/images/');
       initEventPresets();

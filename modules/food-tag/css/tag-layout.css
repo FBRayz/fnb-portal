@@ -196,17 +196,17 @@
 }
 
 .tag-input-area {
-  font-family: "EB Garamond", Georgia, "Times New Roman", serif !important;
-  font-weight: 700 !important;
-  font-style: normal !important;
-  text-transform: capitalize;
-  text-align: center;
-  outline: none;
-  width: 100%;
-  word-wrap: break-word;
-  cursor: text;
-  line-height: 1.2;
+    text-transform: capitalize;
+    text-align: center;
+    width: 100%;
+    overflow-wrap: break-word;
+    cursor: text;
+    line-height: 1.2;
+    font-family: "Californian FB", Georgia, "Times New Roman", serif !important;
+    font-weight: bold !important;
+    outline: none;
 }
+
 
 .tag-input-area:empty::before {
   content: attr(data-placeholder);
